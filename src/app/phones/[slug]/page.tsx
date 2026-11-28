@@ -1,4 +1,4 @@
-import { deviceAlias } from '@/lib/shop-copy';
+import { deviceAlias, collectFaq } from '@/lib/shop-copy';
 import { devicesWithPages } from '@/lib/shop-data';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -39,9 +39,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const alias = deviceAlias(hub.device);
   // The hub targets "<phone> accessories"; the cases listing targets "<alias> case" so the two don't compete.
   const title = alias
-    ? `${hub.device} (${alias}) Accessories: Glass, Chargers & Repairs | Mobile Armour`
+    ? `${hub.device} (${alias}) Accessories & Repairs | Mobile Armour`
     : `${hub.device} Cases & Screen Protectors | Mobile Armour`;
-  const description = `Everything for the ${hub.device}${alias ? `, Apple's foldable (${alias})` : ''}: ${hubSummary(hub.products)}, plus repairs. Collect today at Warringal Shopping Centre, Heidelberg, or get it delivered.`;
+  const description = `Everything for the ${hub.device}${alias ? `, Apple's foldable (${alias})` : ''}: ${hubSummary(hub.products)}, plus repairs. Click & collect at Warringal Shopping Centre, Heidelberg, or delivery Australia-wide.`;
   return {
     title,
     description,
@@ -86,19 +86,11 @@ export default async function PhoneHubPage({ params }: Props) {
       short: `Yes. Everything on this page is listed as compatible with the ${device}.`,
       more: STORE.fitGuarantee ? "If something doesn't fit, bring it back unused and we'll swap it the same day." : undefined,
     },
-    ...(STORE.clickAndCollect.enabled
-      ? [
-          {
-            id: 'collect',
-            q: `Can I pick up a ${device} case today?`,
-            short: `Yes. Choose click & collect at checkout and collect from ${BUSINESS.address.unit}, ${BUSINESS.address.centre}, Heidelberg.`,
-            more: `Orders are ${STORE.clickAndCollect.readyText}.`,
-          },
-        ]
-      : []),
+    // Says "ordered in, 2–3 business days" when that's true, instead of promising same-day pickup.
+    collectFaq('collect', products),
     {
       id: 'repair',
-      q: `Can you repair a ${device}?`,
+      q: `Can you repair ${/^[aeiou]/i.test(device) ? 'an' : 'a'} ${device}?`,
       short: `Yes. We repair ${device} screens, batteries and charging ports at the kiosk.`,
       more: `Most repairs take ${BUSINESS.repairTimes.common}, with a ${BUSINESS.warranty.short}.`,
       link: { label: repair.label, href: repair.href },
@@ -130,7 +122,7 @@ export default async function PhoneHubPage({ params }: Props) {
           <QuickAnswer>
             Mobile Armour stocks {hubSummary(products)} for the {device}
             {deviceAlias(device) ? ` (Apple's foldable, often searched as the ${deviceAlias(device)})` : ''}, from ${from % 1 === 0 ? from : from.toFixed(2)}.
-            Collect today at {BUSINESS.address.centre}, Heidelberg, or get it delivered. We also repair the {device} at the
+            Click &amp; collect at {BUSINESS.address.centre}, Heidelberg, or get it delivered Australia-wide. We also repair the {device} at the
             kiosk.
           </QuickAnswer>
           <nav aria-label="On this page" className="ma-chips">

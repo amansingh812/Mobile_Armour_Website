@@ -41,9 +41,9 @@ export const SHOP_CATEGORIES: ShopCategory[] = [
     dbCategory: 'Screen Protectors',
     name: 'Screen Protectors',
     shortName: 'Screen Protectors',
-    title: 'Tempered Glass Screen Protectors for iPhone 18, Duo & 17 | Mobile Armour',
+    title: 'Tempered Glass Screen Protectors for iPhone 18 Pro, 17 & 16 | Mobile Armour',
     metaDescription:
-      'Tempered glass, privacy and full-cover screen protectors for iPhone 18, iPhone Duo, iPhone 17 and 16. Delivered Australia-wide or collect at Warringal Shopping Centre, Heidelberg.',
+      'Tempered glass, privacy and full-cover screen protectors for iPhone 18 Pro, 18 Pro Max, iPhone 17 and 16. Delivered Australia-wide or collect at Warringal Shopping Centre, Heidelberg.',
     intro: [
       'Tempered glass and privacy screen protectors for current iPhones, including Baseus, Kinglas and Lito brands. All are stocked at our Warringal Shopping Centre kiosk in Heidelberg.',
       'A screen protector costs far less than a screen replacement. If your screen is already cracked, see our screen repair service instead.',
