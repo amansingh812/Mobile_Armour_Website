@@ -4,7 +4,21 @@ import { notFound } from 'next/navigation';
 import ShopListing from '@/components/shop/ShopListing';
 import { getShopCategory } from '@/data/shop-categories';
 import { getCategoryProducts, devicesWithPages } from '@/lib/shop-data';
-import { availability, deviceListingCopy, fromPrice, deviceAlias } from '@/lib/shop-copy';
+import { availability, deviceListingCopy, fromPrice, deviceAlias, isMagnetic, isClear } from '@/lib/shop-copy';
+import type { ShopProduct } from '@/lib/shop-data';
+
+/** ", including clear, hinge-protecting and MagSafe styles" from what is actually listed. */
+function caseStyles(products: ShopProduct[]): string {
+  const has = (re: RegExp) => products.some((p) => re.test(p.name));
+  const styles = [
+    products.some(isClear) && 'clear',
+    has(/hinge/i) && 'hinge-protecting',
+    products.some(isMagnetic) && 'MagSafe',
+  ].filter(Boolean) as string[];
+  if (!styles.length) return '';
+  const list = styles.length > 1 ? `${styles.slice(0, -1).join(', ')} and ${styles[styles.length - 1]}` : styles[0];
+  return `, including ${list} styles`;
+}
 
 export const revalidate = 3600;
 // Device pages are created on demand from what is actually in stock.
@@ -40,11 +54,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title =
     cat.slug === 'cases'
       ? deviceAlias(deviceName)
-        ? `${deviceName} (${deviceAlias(deviceName)}) Cases & Covers | Mobile Armour`
+        ? `${deviceAlias(deviceName)} Cases & Covers Australia (${deviceName}) | Mobile Armour`
         : `${deviceName} Cases & Covers | Mobile Armour Heidelberg`
       : `${deviceName} ${cat.shortName} Heidelberg | Mobile Armour`;
   const from = fromPrice(products);
-  const description = `${products.length} ${deviceName} ${cat.shortName.toLowerCase()} ${availability(products)}${from ? `, from ${from}` : ''}. Click & collect or delivery.`;
+  const alias = deviceAlias(deviceName);
+  const description =
+    cat.slug === 'cases' && alias
+      ? `${products.length} ${alias} cases for Apple's ${deviceName}${caseStyles(products)}${from ? `, from ${from}` : ''}. Delivered Australia-wide or click & collect in Heidelberg.`
+      : `${products.length} ${deviceName} ${cat.shortName.toLowerCase()} ${availability(products)}${from ? `, from ${from}` : ''}. Click & collect or delivery.`;
   return {
     title,
     description,

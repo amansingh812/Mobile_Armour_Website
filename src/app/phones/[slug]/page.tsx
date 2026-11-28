@@ -1,4 +1,5 @@
 import { deviceAlias } from '@/lib/shop-copy';
+import { devicesWithPages } from '@/lib/shop-data';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { permanentRedirect } from 'next/navigation';
@@ -36,8 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const hub = listed || (await getThinPhoneHub(slug));
   if (!hub) permanentRedirect('/phones');
   const alias = deviceAlias(hub.device);
+  // The hub targets "<phone> accessories"; the cases listing targets "<alias> case" so the two don't compete.
   const title = alias
-    ? `${hub.device} (${alias}) Cases & Screen Protectors | Mobile Armour`
+    ? `${hub.device} (${alias}) Accessories: Glass, Chargers & Repairs | Mobile Armour`
     : `${hub.device} Cases & Screen Protectors | Mobile Armour`;
   const description = `Everything for the ${hub.device}${alias ? `, Apple's foldable (${alias})` : ''}: ${hubSummary(hub.products)}, plus repairs. Collect today at Warringal Shopping Centre, Heidelberg, or get it delivered.`;
   return {
@@ -159,11 +161,21 @@ export default async function PhoneHubPage({ params }: Props) {
                 {device} {s.title.toLowerCase().startsWith('in the') ? 'car accessories' : s.title.toLowerCase()}{' '}
                 <span style={{ color: 'var(--ma-slate)', fontWeight: 600, fontSize: 18 }}>({list.length})</span>
               </h2>
-              {cat && (
-                <Link href={`/shop/${cat.slug}`} className="ma-link">
-                  All {cat.name.toLowerCase()} →
-                </Link>
-              )}
+              {cat &&
+                (() => {
+                  // Link to this phone's own listing when it has one (stronger, more specific link).
+                  const own = devicesWithPages(list).find((d) => d.device === hub.device);
+                  const alias = deviceAlias(device);
+                  return own ? (
+                    <Link href={`/shop/${cat.slug}/${own.slug}`} className="ma-link">
+                      All {alias && cat.slug === 'cases' ? `${alias} / ${device}` : device} {cat.name.toLowerCase()} →
+                    </Link>
+                  ) : (
+                    <Link href={`/shop/${cat.slug}`} className="ma-link">
+                      All {cat.name.toLowerCase()} →
+                    </Link>
+                  );
+                })()}
             </div>
             <div className="ma-pgrid">
               {list.slice(0, 8).map((p) => (
