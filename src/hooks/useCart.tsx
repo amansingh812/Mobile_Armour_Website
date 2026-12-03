@@ -14,7 +14,8 @@ type CartAction =
   | { type: 'REMOVE_ITEM'; payload: string }
   | { type: 'UPDATE_QUANTITY'; payload: { productId: string; quantity: number } }
   | { type: 'CLEAR_CART' }
-  | { type: 'LOAD'; payload: CartItem[] };
+  | { type: 'LOAD'; payload: CartItem[] }
+  | { type: 'SET_IMAGES'; payload: Record<string, string> };
 
 interface CartContextType {
   state: CartState;
@@ -79,6 +80,15 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
       return { items, total: items.reduce((sum, item) => sum + priceOf(item.product) * item.quantity, 0) };
     }
 
+    case 'SET_IMAGES': {
+      // payload: product id + option sku -> fresh photo URL
+      const items = state.items.map((i) => {
+        const url = action.payload[`${i.product._id}::${i.product.variantSku || ''}`];
+        return url ? { ...i, product: { ...i.product, imageUrl: url } } : i;
+      });
+      return { ...state, items };
+    }
+
     default:
       return state;
   }
@@ -104,6 +114,33 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
     loaded.current = true;
   }, []);
+
+  // Carts saved before photos moved off Cloudinary (Dec 2026) point at images
+  // that no longer load: fetch the current photo for those items once.
+  const refreshed = useRef(false);
+  useEffect(() => {
+    if (refreshed.current || !state.items.length) return;
+    refreshed.current = true;
+    const stale = state.items.filter((i) => /res\.cloudinary\.com/.test(i.product.imageUrl || ''));
+    if (!stale.length) return;
+    Promise.all(
+      stale.map(async (i) => {
+        try {
+          const res = await fetch(`/api/products/${i.product._id}`);
+          if (!res.ok) return null;
+          const d = await res.json();
+          const v = Array.isArray(d.variants) ? d.variants.find((x: { sku?: string }) => x.sku === i.product.variantSku) : undefined;
+          const url: string | undefined = v?.images?.[0] || d.imageUrl;
+          return url ? ([`${i.product._id}::${i.product.variantSku || ''}`, url] as [string, string]) : null;
+        } catch {
+          return null;
+        }
+      })
+    ).then((pairs) => {
+      const map = Object.fromEntries(pairs.filter(Boolean) as [string, string][]);
+      if (Object.keys(map).length) dispatch({ type: 'SET_IMAGES', payload: map });
+    });
+  }, [state.items]);
 
   useEffect(() => {
     if (!loaded.current) return;
