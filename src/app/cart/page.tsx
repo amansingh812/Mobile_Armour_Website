@@ -18,6 +18,8 @@ import {
   type DealKind,
   type Fulfilment,
   type PricedItem,
+  findPromo,
+  bannerPromo,
 } from '@/lib/pricing';
 import { productPath, currentPrice } from '@/lib/products';
 import { STORE, deliveryFeeText } from '@/data/store-settings';
@@ -27,19 +29,48 @@ import '@/components/store/store.css';
 import './cart-page.css';
 
 const FULFIL_KEY = 'ma-fulfilment';
+const PROMO_KEY = 'ma-promo';
 
 export default function CartPage() {
   const { state, updateQuantity, removeItem } = useCart();
   const [fulfilment, setFulfilment] = useState<Fulfilment>(STORE.clickAndCollect.enabled ? 'collect' : 'delivery');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Discount code: what's typed, and the code applied (checked again on the server at checkout).
+  const [promoInput, setPromoInput] = useState('');
+  const [promoCode, setPromoCode] = useState('');
+  const [promoMsg, setPromoMsg] = useState<string | null>(null);
 
   useEffect(() => {
     try {
       const f = localStorage.getItem(FULFIL_KEY);
       if (f === 'collect' || f === 'delivery') setFulfilment(f);
+      const saved = localStorage.getItem(PROMO_KEY);
+      if (saved && findPromo(saved)) setPromoCode(saved);
+      else if (saved) localStorage.removeItem(PROMO_KEY);
     } catch {}
   }, []);
+
+  const applyPromo = () => {
+    const p = findPromo(promoInput);
+    if (!p) {
+      setPromoMsg(promoInput.trim() ? `${promoInput.trim().toUpperCase()} isn't a valid code right now.` : 'Enter a code.');
+      return;
+    }
+    setPromoCode(p.code);
+    setPromoInput('');
+    setPromoMsg(null);
+    try {
+      localStorage.setItem(PROMO_KEY, p.code);
+    } catch {}
+  };
+  const removePromo = () => {
+    setPromoCode('');
+    setPromoMsg(null);
+    try {
+      localStorage.removeItem(PROMO_KEY);
+    } catch {}
+  };
   // GA4 view_cart once the saved cart has loaded (once per visit to the page).
   const viewed = useRef(false);
   useEffect(() => {
@@ -68,7 +99,7 @@ export default function CartPage() {
       })),
     [state.items]
   );
-  const totals = priceCart(priced, fulfilment);
+  const totals = priceCart(priced, fulfilment, promoCode);
   const dealOf = new Map<string, { kind: DealKind; percent: number }>();
   for (const b of totals.bundles) for (const id of b.ids) dealOf.set(id, { kind: b.kind, percent: b.percent });
 
@@ -108,6 +139,7 @@ export default function CartPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fulfilment,
+          promoCode: totals.promo?.code,
           items: state.items.map((i) => ({
             id: i.product._id,
             sku: i.product.variantSku,
@@ -310,6 +342,17 @@ export default function CartPage() {
                   <dd>−{money(totals.bundleSaving)}</dd>
                 </div>
               )}
+              {totals.promo && (
+                <div className="is-saving">
+                  <dt>
+                    {totals.promo.code} ({totals.promo.percent}% off){' '}
+                    <button type="button" className="ma-cart__promo-remove" onClick={removePromo}>
+                      Remove
+                    </button>
+                  </dt>
+                  <dd>−{money(totals.promo.saving)}</dd>
+                </div>
+              )}
               <div>
                 <dt>{fulfilment === 'collect' ? 'Click & collect' : 'Delivery'}</dt>
                 <dd className={totals.shipping === 0 ? 'is-free' : undefined}>
@@ -321,6 +364,31 @@ export default function CartPage() {
                 <dd>{money(totals.total)}</dd>
               </div>
             </dl>
+            {!totals.promo && (
+              <form
+                className="ma-cart__promo"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  applyPromo();
+                }}
+              >
+                <label htmlFor="ma-promo">Discount code</label>
+                <div>
+                  <input
+                    id="ma-promo"
+                    value={promoInput}
+                    onChange={(e) => setPromoInput(e.target.value)}
+                    placeholder={bannerPromo()?.code || 'Code'}
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                  />
+                  <button type="submit" className="ma-btn ma-btn--outline">
+                    Apply
+                  </button>
+                </div>
+                {promoMsg && <p role="alert">{promoMsg}</p>}
+              </form>
+            )}
             {error && (
               <p className="ma-cart__error" role="alert">
                 {error}

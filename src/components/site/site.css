@@ -423,3 +423,11 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Christmas / promo code strip above the header */
+.ma-promobar { background: #0f5132; color: #fff; font-size: 14px; line-height: 1.4; text-align: center; padding: 8px 16px; }
+.ma-promobar p { margin: 0; }
+.ma-promobar__code { background: #fff; color: #0f5132; border: 1px dashed #0f5132; border-radius: 6px; padding: 1px 8px; font: inherit; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; }
+.ma-promobar__copied { font-weight: 600; }
+.ma-promobar__link { color: #fff; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+@media (max-width: 560px) { .ma-promobar { font-size: 13px; } .ma-promobar__until { display: none; } }

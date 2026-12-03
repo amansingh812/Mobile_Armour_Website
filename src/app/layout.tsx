@@ -6,6 +6,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 // Removed unused CSS bundles: animate.css, barfiller.css, flaticon.css
 import "./globals.css";
 import SiteHeader from "@/components/site/SiteHeader";
+import PromoBar from "@/components/site/PromoBar";
 import SiteFooter from "@/components/site/SiteFooter";
 import AuthProvider from "@/components/providers/AuthProvider";
 import { CartProvider } from "@/hooks/useCart";
@@ -169,6 +170,7 @@ export default function RootLayout({
         <DeferredIconFonts />
         <AuthProvider>
           <CartProvider>
+            <PromoBar />
             <SiteHeader />
             <div id="main">{children}</div>
             <SiteFooter />

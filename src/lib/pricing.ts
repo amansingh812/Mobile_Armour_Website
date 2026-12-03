@@ -26,12 +26,39 @@ export interface BundlePair {
   saving: number;
 }
 
+export interface AppliedPromo {
+  code: string;
+  percent: number;
+  label: string;
+  saving: number;
+}
+
 export interface CartTotals {
   subtotal: number;
   bundles: BundlePair[];
   bundleSaving: number;
+  /** The discount code applied, if a valid one was given. */
+  promo: AppliedPromo | null;
+  /** Bundle deals + discount code together. */
+  discount: number;
   shipping: number;
   total: number;
+}
+
+type PromoCode = (typeof STORE.promoCodes)[number];
+
+/** The live code matching what was typed (any case, spaces ignored), or undefined. */
+export function findPromo(input: string | null | undefined, now: Date = new Date()): PromoCode | undefined {
+  const code = String(input || "").replace(/\s+/g, "").toUpperCase();
+  if (!code) return undefined;
+  return STORE.promoCodes.find(
+    (p) => p.code === code && p.percent > 0 && now >= new Date(p.starts) && now <= new Date(p.ends)
+  );
+}
+
+/** The code to advertise in the site banner right now, if any. */
+export function bannerPromo(now: Date = new Date()): PromoCode | undefined {
+  return STORE.promoCodes.find((p) => p.banner && findPromo(p.code, now));
 }
 
 const round = (n: number) => Math.round(n * 100) / 100;
@@ -114,13 +141,23 @@ export function findBundles(items: PricedItem[]): BundlePair[] {
   return pairs;
 }
 
-export function priceCart(items: PricedItem[], fulfilment: Fulfilment): CartTotals {
+/**
+ * Bundle deals first, then the discount code on what's left of the items.
+ * The code never applies to delivery. Free delivery is judged on the price
+ * after discounts.
+ */
+export function priceCart(items: PricedItem[], fulfilment: Fulfilment, promoCode?: string | null): CartTotals {
   const subtotal = round(items.reduce((s, i) => s + i.unitPrice * i.quantity, 0));
   const bundles = findBundles(items);
   const bundleSaving = round(bundles.reduce((s, b) => s + b.saving, 0));
-  const afterDiscount = round(subtotal - bundleSaving);
+  const p = subtotal > 0 ? findPromo(promoCode) : undefined;
+  const promo: AppliedPromo | null = p
+    ? { code: p.code, percent: p.percent, label: p.label, saving: round((subtotal - bundleSaving) * (p.percent / 100)) }
+    : null;
+  const discount = round(bundleSaving + (promo?.saving || 0));
+  const afterDiscount = round(subtotal - discount);
   const shipping = fulfilment === "delivery" ? deliveryFee(afterDiscount) : 0;
-  return { subtotal, bundles, bundleSaving, shipping, total: round(afterDiscount + shipping) };
+  return { subtotal, bundles, bundleSaving, promo, discount, shipping, total: round(afterDiscount + shipping) };
 }
 
 /** One line per kind of deal in the cart, e.g. "Screen + camera glass (10% off)". */

@@ -3,7 +3,7 @@ import Stripe from 'stripe';
 import dbConnect from '@/lib/db';
 import Product from '@/models/Product';
 import { currentPrice } from '@/lib/products';
-import { priceCart, dealSummary, type Fulfilment, type PricedItem } from '@/lib/pricing';
+import { priceCart, dealSummary, findPromo, type Fulfilment, type PricedItem } from '@/lib/pricing';
 import { STORE } from '@/data/store-settings';
 import { BUSINESS, fullAddress } from '@/data/business';
 import { SITE_URL } from '@/lib/site';
@@ -114,16 +114,24 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: `Not available right now: ${problems.join(', ')}` }, { status: 409 });
     }
 
-    const totals = priceCart(items, fulfilment);
+    // A code that has expired or doesn't exist is refused, so the cart can tell the customer.
+    const promoInput = typeof body?.promoCode === 'string' ? body.promoCode.slice(0, 30) : '';
+    if (promoInput.trim() && !findPromo(promoInput)) {
+      return NextResponse.json({ error: `The code ${promoInput.trim().toUpperCase()} isn't valid right now. Remove it to continue.` }, { status: 400 });
+    }
+    const totals = priceCart(items, fulfilment, promoInput);
 
     let discounts: Stripe.Checkout.SessionCreateParams.Discount[] | undefined;
-    if (totals.bundleSaving > 0) {
+    if (totals.discount > 0) {
+      const name = [totals.bundleSaving > 0 ? dealSummary(totals.bundles) : '', totals.promo ? `${totals.promo.code} (${totals.promo.percent}% off)` : '']
+        .filter(Boolean)
+        .join(' + ');
       const coupon = await stripe.coupons.create({
-        amount_off: Math.round(totals.bundleSaving * 100),
+        amount_off: Math.round(totals.discount * 100),
         currency: 'aud',
         duration: 'once',
         max_redemptions: 1,
-        name: dealSummary(totals.bundles).slice(0, 40),
+        name: name.slice(0, 40),
       });
       discounts = [{ coupon: coupon.id }];
     }
@@ -153,7 +161,9 @@ export async function POST(request: Request) {
       cancel_url: `${base}/cart`,
       metadata: {
         fulfilment,
-        bundleSaving: totals.bundleSaving.toFixed(2),
+        // Total discount (bundle deals + code); the order and receipt show it as "Discount".
+        bundleSaving: totals.discount.toFixed(2),
+        ...(totals.promo ? { promoCode: totals.promo.code } : {}),
         // Ties the server-side GA4 purchase to the visitor's session.
         ...(gaClientIdFromCookie(request.headers.get('cookie')) ? { ga_client_id: gaClientIdFromCookie(request.headers.get('cookie'))! } : {}),
         ...(gaSessionIdFromCookie(request.headers.get('cookie')) ? { ga_session_id: gaSessionIdFromCookie(request.headers.get('cookie'))! } : {}),

@@ -133,6 +133,7 @@ export async function recordPaidOrder(stripe: Stripe, sessionId: string): Promis
       items,
       subtotal: money(session.amount_subtotal),
       bundleSaving: Number(session.metadata?.bundleSaving || 0),
+      promoCode: session.metadata?.promoCode || undefined,
       shipping: money(session.total_details?.amount_shipping),
       total: money(session.amount_total),
       currency: session.currency || 'aud',

@@ -300,3 +300,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Discount code */
+.ma-cart__promo { margin: 14px 0 4px; display: grid; gap: 6px; }
+.ma-cart__promo label { font-size: 14px; font-weight: 600; }
+.ma-cart__promo > div { display: flex; gap: 8px; }
+.ma-cart__promo input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--ma-line, #d9dde3); border-radius: 10px; font: inherit; text-transform: uppercase; }
+.ma-cart__promo .ma-btn { height: 44px; padding: 0 16px; }
+.ma-cart__promo p { margin: 0; font-size: 13px; color: #b42318; }
+.ma-cart__promo-remove { background: none; border: 0; padding: 0; margin-left: 4px; font: inherit; font-size: 13px; text-decoration: underline; color: inherit; cursor: pointer; }

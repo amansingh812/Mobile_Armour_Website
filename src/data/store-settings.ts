@@ -25,6 +25,23 @@ export const STORE = {
     devices: ["iPhone Duo", "iPhone 18", "iPhone 18 Air", "iPhone 18 Pro", "iPhone 18 Pro Max"] as string[],
   },
 
+  /**
+   * Discount codes typed in the cart. Checked on the server, so only codes
+   * listed here work, and only between starts and ends (Melbourne time).
+   * 3 Dec 2026: XMAS15, 15% off items until 31 Jan 2027 (not delivery).
+   * banner: shown in a strip across the top of every page while the code is live.
+   */
+  promoCodes: [
+    {
+      code: "XMAS15",
+      percent: 15,
+      label: "Christmas & New Year offer",
+      starts: "2026-12-01T00:00:00+11:00",
+      ends: "2027-01-31T23:59:59+11:00",
+      banner: true,
+    },
+  ] as { code: string; percent: number; label: string; starts: string; ends: string; banner?: boolean }[],
+
   /** Free screen protector fitting at the kiosk. Not offered. */
   freeFitting: false as boolean,
 

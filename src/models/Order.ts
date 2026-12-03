@@ -36,6 +36,8 @@ export interface IOrder extends Document {
   items: IOrderItem[];
   subtotal: number;
   bundleSaving: number;
+  /** Discount code used, e.g. XMAS15 (its saving is included in bundleSaving). */
+  promoCode?: string;
   shipping: number;
   total: number;
   currency: string;
@@ -69,6 +71,7 @@ const OrderSchema = new Schema<IOrder>(
     ],
     subtotal: { type: Number, default: 0 },
     bundleSaving: { type: Number, default: 0 },
+    promoCode: String,
     shipping: { type: Number, default: 0 },
     total: { type: Number, required: true },
     currency: { type: String, default: 'aud' },
