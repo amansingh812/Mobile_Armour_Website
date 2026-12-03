@@ -630,7 +630,7 @@ async function save(p, db) {
     description: p.description.text,
     price: Math.min(...allVariants.map((v) => v.price)),
     imageUrl: images[0],
-    images: images.slice(0, 24),
+    images: images.slice(0, 5), // gallery: at most 5 photos (each option keeps its own 5)
     category: p.category,
     stock: kiosk ? allVariants.reduce((t, v) => t + (v.stock ?? 0), 0) : anyAvailable ? 99 : 0,
     features: p.features,

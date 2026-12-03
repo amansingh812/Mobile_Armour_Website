@@ -32,6 +32,7 @@ export const PHONE_MODELS: PhoneModel[] = [
   { name: 'Samsung Galaxy S26 Ultra', short: 'S26 Ultra', brand: 'Samsung', series: 'Galaxy S26', launch: false },
   { name: 'Samsung Galaxy S26 Plus', short: 'S26+', brand: 'Samsung', series: 'Galaxy S26', launch: false },
   { name: 'Samsung Galaxy S26', short: 'S26', brand: 'Samsung', series: 'Galaxy S26', launch: false },
+  { name: 'Samsung Galaxy Z Fold8 Ultra', short: 'Z Fold8 Ultra', brand: 'Samsung', series: 'Galaxy Z', launch: false },
   { name: 'Samsung Galaxy Z Fold8', short: 'Z Fold8', brand: 'Samsung', series: 'Galaxy Z', launch: false },
   { name: 'Samsung Galaxy Z Flip8', short: 'Z Flip8', brand: 'Samsung', series: 'Galaxy Z', launch: false },
   // Google Pixel (last 12 months): shown once stocked
