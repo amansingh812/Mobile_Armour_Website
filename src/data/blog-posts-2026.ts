@@ -178,6 +178,7 @@ export const guidePosts2026: BlogPost[] = [
     category: 'Accessories',
     date: 'October 24, 2026',
     publishedDate: '2026-10-24T11:00:00+11:00',
+    modifiedDate: '2026-12-03T10:00:00+11:00',
     author: 'Mobile Armour Team',
     readingTime: 4,
     image: '/img/blog/privacy-vs-clear-vs-matte-screen-protector.webp',
@@ -187,6 +188,7 @@ export const guidePosts2026: BlogPost[] = [
       'privacy vs clear screen protector',
       'matte screen protector',
       'best screen protector iphone 17',
+      'privacy screen protector iphone 18 pro',
     ],
     tags: ['Screen Protectors', 'Accessories', 'iPhone'],
     shop: {
@@ -229,6 +231,10 @@ export const guidePosts2026: BlogPost[] = [
       <p>Not from the side. Someone directly behind you, looking straight at the screen, still can.</p>
       <h3>Q: Do I need a lens protector too?</h3>
       <p>It's worth it on phones with large camera bumps, which take the first hit when the phone lands face-up.</p>
+      <h3>Q: Is there privacy glass for the iPhone 18 Pro?</h3>
+      <p>Yes. The <a href="/products/kinglas-privacy-tempered-glass-screen-protector-6aee8984aecc984875d9e8cf">Kinglas Privacy Tempered Glass</a> is made for the iPhone 18 Pro and 18 Pro Max. For clear glass on those models, see <a href="/shop/screen-protectors/iphone-18-pro">iPhone 18 Pro screen protectors</a>.</p>
+      <h3>Q: Can I get a screen protector for a foldable like the iPhone Duo?</h3>
+      <p>Not yet: we don't stock a screen protector for the iPhone Duo. We do have <a href="/shop/screen-protectors/iphone-duo">camera lens protectors for the iPhone Duo</a>.</p>
       <h3>Q: Where can I buy screen protectors in Heidelberg?</h3>
       <p>At Mobile Armour, Kiosk 4, Warringal Shopping Centre. You can compare clear and privacy glass in person.</p>
     `,

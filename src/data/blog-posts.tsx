@@ -661,6 +661,7 @@ const legacyPosts: BlogPost[] = [
     category: 'Emergency Help',
     date: 'December 28, 2025',
     publishedDate: '2025-12-28T11:00:00+11:00',
+    modifiedDate: '2026-12-03T10:00:00+11:00',
     author: 'Mobile Armour Team',
     readingTime: 6,
     image: '/img/blog/water-damage-first-aid.webp',
@@ -729,31 +730,28 @@ const legacyPosts: BlogPost[] = [
         <li>Gather 20-30 silica gel packets (from shoe boxes, electronics packaging, or buy from craft stores)</li>
         <li>Place phone in a sealed container/ziplock bag with packets surrounding it</li>
         <li>Leave for 24-48 hours</li>
-        <li>Silica gel absorbs moisture more effectively than rice</li>
+        <li>Silica gel absorbs moisture far better than rice, without leaving dust in the ports</li>
       </ol>
 
-      <p><strong>Why it works:</strong> Silica gel can absorb up to 40% of its weight in moisture and draws water from phone internals.</p>
+      <p><strong>Why it works:</strong> Silica gel can absorb up to 40% of its weight in moisture, keeping the air around the phone dry so trapped moisture can evaporate out.</p>
 
-      <h3>Method 2: Rice (Common But Less Effective)</h3>
+      <h3>Method 2: Rice? Skip It</h3>
+      <p>The "rice trick" is the most common advice, but <strong>Apple's own support guidance says not to put an iPhone in a bag of rice</strong>, because small particles of rice can get into the phone and the ports. Rice also dries the outside far more than the inside.</p>
+      <p>Use silica gel or plain air circulation (below) instead, and get the phone checked if it was fully submerged or got wet with salt water, pool water or a drink.</p>
 
-      <p>The famous "rice trick" - it works, but not as well as you'd think:</p>
-
-      <ol>
-        <li>Fill a container or ziplock bag with uncooked rice</li>
-        <li>Bury phone completely in rice</li>
-        <li>Seal container and leave for 24-48 hours</li>
-      </ol>
-
-      <p><strong>⚠️ Rice limitations:</strong></p>
+      <h3>Seeing a "Liquid Detected" alert on your iPhone?</h3>
+      <p>iPhones with a USB-C or Lightning port can warn you when they detect liquid in the port. When you see it:</p>
       <ul>
-        <li>Less absorbent than silica gel</li>
-        <li>Rice dust can enter ports and cause new problems</li>
-        <li>Only works for external moisture, not internal water</li>
+        <li><strong>Unplug the cable</strong> and don't charge through the port until the alert clears.</li>
+        <li>Tap the phone gently against your hand with the port facing down to let water drain, then leave it somewhere dry with some airflow.</li>
+        <li>Wireless charging (MagSafe or Qi) is generally fine in the meantime if the phone is otherwise working.</li>
+        <li>Don't push cotton buds or paper into the port, and don't use an external heat source or compressed air.</li>
       </ul>
+      <p>If the alert keeps coming back after a day, bring it in: a <a href="/services/charging-port-repair">charging port</a> or water damage check is quick at the kiosk.</p>
 
       <h3>Method 3: Gentle Air Circulation (Complementary)</h3>
 
-      <p>If you have neither silica gel nor rice:</p>
+      <p>If you don't have silica gel, or as well as it:</p>
 
       <ul>
         <li>Place phone near (not on!) a fan for airflow</li>
@@ -900,7 +898,7 @@ const legacyPosts: BlogPost[] = [
 
       <h2>After 48 Hours: Testing Your Phone</h2>
 
-      <p>If you've waited 48 hours and used silica gel/rice, it's time to test:</p>
+      <p>If you've waited 48 hours and used silica gel or air drying, it's time to test:</p>
 
       <h3>Testing Procedure:</h3>
 

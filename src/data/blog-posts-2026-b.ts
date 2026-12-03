@@ -103,6 +103,7 @@ export const guidePostsBatchB: BlogPost[] = [
     category: 'Accessories',
     date: 'October 25, 2026',
     publishedDate: '2026-10-25T10:00:00+11:00',
+    modifiedDate: '2026-12-03T10:00:00+11:00',
     author: 'Mobile Armour Team',
     readingTime: 5,
     image: '/img/blog/do-you-need-a-screen-protector-iphone-17.webp',
@@ -113,12 +114,14 @@ export const guidePostsBatchB: BlogPost[] = [
       'iphone 17 pro max screen protector',
       'ceramic shield 2 screen protector',
       'screen protector heidelberg',
+      'iphone 18 pro screen protector',
+      'iphone 18 pro max screen protector',
     ],
-    tags: ['Screen Protectors', 'iPhone 17', 'iPhone 17 Pro', 'iPhone 17 Pro Max'],
+    tags: ['Screen Protectors', 'iPhone 17', 'iPhone 17 Pro', 'iPhone 17 Pro Max', 'iPhone 18 Pro'],
     shop: {
       title: 'Screen protectors for iPhone 17 models',
       categories: ['Screen Protectors'],
-      models: ['iPhone 17', 'iPhone 17 Pro', 'iPhone 17 Pro Max'],
+      models: ['iPhone 17', 'iPhone 17 Pro', 'iPhone 17 Pro Max', 'iPhone 18 Pro', 'iPhone 18 Pro Max'],
       exclude: 'lens|camera|duo',
       href: '/shop/screen-protectors',
     },
@@ -158,6 +161,15 @@ export const guidePostsBatchB: BlogPost[] = [
       <h2>Do I need a camera lens protector too?</h2>
       <p>If your case doesn't have a raised lip around the cameras, it's worth it, because the lens covers sit proud of the back. A cracked lens cover means a <a href="/services/camera-lens-repair">camera lens repair</a>.</p>
 
+      <h2>What about the iPhone 18 Pro and 18 Pro Max?</h2>
+      <p>The same advice applies: a protector is cheap insurance, and it has to be cut for your exact model. We now stock Kinglas glass listed for the iPhone 18 Pro and 18 Pro Max:</p>
+      <ul>
+        <li><strong>Clear, edge to edge:</strong> <a href="${P}kinglas-full-coverage-tempered-glass-screen-protector-6aee8978efb54ef47b8baebb">Kinglas Full Coverage Tempered Glass</a> (17 Pro / 18 Pro and 17 Pro Max / 18 Pro Max sizes; choose yours on the page).</li>
+        <li><strong>Privacy:</strong> <a href="${P}kinglas-privacy-tempered-glass-screen-protector-6aee8984aecc984875d9e8cf">Kinglas Privacy Tempered Glass</a> for the 18 Pro and 18 Pro Max.</li>
+        <li><strong>Camera:</strong> the <a href="${P}kinglas-3d-full-coverage-hd-clear-camera-lens-protector-film-6addbc46a942f4fc7c6b2eaa">Kinglas 3D HD Clear lens film</a> or the <a href="${P}kinglas-metal-ring-hd-tempered-glass-camera-lens-protector-film-6addbb3ec8c33b15b5361ed2">Kinglas Metal Ring lens protector</a>.</li>
+      </ul>
+      <p>Buy a screen protector and a camera lens guard for the same iPhone 18 model together and both are 10% off, applied automatically in the cart.</p>
+
       <h2>Frequently asked questions</h2>
       <h3>Q: Does Ceramic Shield 2 mean I don't need a screen protector?</h3>
       <p>It means fewer scratches, not no cracks. A protector still takes the hit in a drop and is far cheaper to replace than the screen.</p>
@@ -168,7 +180,7 @@ export const guidePostsBatchB: BlogPost[] = [
       <h3>Q: Can you fit it for me?</h3>
       <p>Yes, we offer <a href="/services/screen-protector-installation">screen protector installation</a> at our Warringal kiosk. Ask about the fitting price when you buy.</p>
 
-      <p><em>Sources: Apple iPhone 17 and iPhone 17 Pro technical specifications (apple.com/au). Products named were available when this guide was written; see the <a href="/shop/screen-protectors">current range</a>.</em></p>
+      <p><em>Sources: Apple iPhone 17 and iPhone 17 Pro technical specifications (apple.com/au). Updated 3 December 2026 with iPhone 18 Pro glass. Products named were available when this guide was updated; see the <a href="/shop/screen-protectors">current range</a>.</em></p>
     `,
   },
 
@@ -903,7 +915,7 @@ export const guidePostsBatchB: BlogPost[] = [
     category: 'Accessories',
     date: 'October 25, 2026',
     publishedDate: '2026-10-25T19:00:00+11:00',
-    modifiedDate: '2026-11-11T12:00:00+11:00',
+    modifiedDate: '2026-12-03T10:00:00+11:00',
     author: 'Mobile Armour Team',
     readingTime: 4,
     image: '/img/blog/tech-gift-ideas-under-100.webp',
@@ -975,6 +987,10 @@ export const guidePostsBatchB: BlogPost[] = [
       <p>Yes, Australia-wide by Australia Post.</p>
       <h3>Q: How early should I order for Christmas?</h3>
       <p>Some gifts are ordered in for you and are usually ready in 2–3 business days, plus delivery time if you're not collecting. Order early in December, or check what's in stock at the kiosk today.</p>
+      <h3>Q: Is there a Christmas discount?</h3>
+      <p>Yes. Use code <strong>XMAS15</strong> in your cart for 15% off items (not delivery) until 31 January 2027. It works on top of the screen + camera glass deal.</p>
+      <h3>Q: When should I order for delivery before Christmas?</h3>
+      <p>Allow 2–3 business days for ordered-in items plus Australia Post delivery time, and check <a href="https://auspost.com.au/christmas" rel="noopener">Australia Post's Christmas cut-off dates</a> for your area. Click &amp; collect from the kiosk avoids postage delays.</p>
       <h3>Q: What's a good tech stocking stuffer?</h3>
       <p>Something small they'll use daily: wired or wireless earbuds, a car phone mount, a microSD card or a compact power bank, most between $29 and $79.</p>
 
