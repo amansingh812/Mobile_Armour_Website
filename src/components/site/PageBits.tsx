@@ -35,11 +35,12 @@ export function QuickAnswer({ children }: { children: React.ReactNode }) {
 }
 
 /** Accordion of FAQs using native <details>, so every answer is in the HTML. */
-export function FaqList({ faqs, openFirst = true }: { faqs: Faq[]; openFirst?: boolean }) {
+/** Answers start open: AI search may skip text hidden in collapsed sections. Visitors can still fold them. */
+export function FaqList({ faqs, openFirst = true, allOpen = true }: { faqs: Faq[]; openFirst?: boolean; allOpen?: boolean }) {
   return (
     <div className="ma-faqs">
       {faqs.map((f, i) => (
-        <details key={f.id} id={f.id} className="ma-faq" open={openFirst && i === 0}>
+        <details key={f.id} id={f.id} className="ma-faq" open={allOpen || (openFirst && i === 0)}>
           <summary>
             <h3>{f.q}</h3>
             <span className="ma-faq__icon" aria-hidden="true">

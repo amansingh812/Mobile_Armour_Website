@@ -4,6 +4,41 @@ import { SITE_URL } from '@/lib/site';
 import { productIdFromParam, productSegment, productPath, currentPrice } from '@/lib/products';
 import { getProductById } from '@/lib/shop-data';
 import { getShopCategoryByDb } from '@/data/shop-categories';
+import { STORE, deliveryFee } from '@/data/store-settings';
+
+/** Delivery cost and time for one unit at this price (Google merchant listings). */
+function shippingDetails(price: number, orderIn: boolean) {
+  if (!STORE.delivery.enabled) return undefined;
+  return {
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: deliveryFee(price).toFixed(2), currency: 'AUD' },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'AU' },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      // Ordered-in items: 2-3 business days to arrive at the kiosk; kiosk stock ships next business day.
+      handlingTime: { '@type': 'QuantitativeValue', minValue: orderIn ? 2 : 0, maxValue: orderIn ? 3 : 1, unitCode: 'DAY' },
+      // Australia Post: 2-5 business days after dispatch (STORE.delivery.timeText).
+      transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 5, unitCode: 'DAY' },
+    },
+  };
+}
+
+/** Returns policy from STORE.returns: no change-of-mind returns unless a window is set. */
+const returnPolicy =
+  STORE.returns.changeOfMindDays > 0
+    ? {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'AU',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: STORE.returns.changeOfMindDays,
+        merchantReturnLink: `${SITE_URL}/delivery-returns#returns`,
+      }
+    : {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'AU',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+        merchantReturnLink: `${SITE_URL}/delivery-returns#returns`,
+      };
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -77,6 +112,7 @@ export default async function ProductDetailLayout({ params, children }: Props) {
     .map((src) => (src.startsWith('http') ? src : `${SITE_URL}${src}`));
   const inStock = typeof p.stock === 'number' ? p.stock > 0 : true;
   const shopCat = getShopCategoryByDb(p.category);
+  const orderIn = p.fulfilment === 'order-in';
 
   const productSchema = {
     '@context': 'https://schema.org',
@@ -87,27 +123,34 @@ export default async function ProductDetailLayout({ params, children }: Props) {
     sku: p._id,
     // No `brand`: Product.brand is the phone brand (e.g. Apple), not the accessory maker.
     category: p.category,
+    // One Offer per option (phone/colour), each with delivery and returns, so
+    // Google can show it as a merchant listing; AggregateOffer can't carry those.
     offers: p.variants?.length
-      ? {
-          // One design, several phone/colour options.
-          '@type': 'AggregateOffer',
+      ? p.variants.map((v) => {
+          return {
+            '@type': 'Offer',
+            url,
+            sku: v.sku,
+            priceCurrency: 'AUD',
+            price: v.price.toFixed(2),
+            itemCondition: 'https://schema.org/NewCondition',
+            availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            shippingDetails: shippingDetails(v.price, orderIn),
+            hasMerchantReturnPolicy: returnPolicy,
+            seller: { '@id': `${SITE_URL}/#business` },
+          };
+        })
+      : {
+          '@type': 'Offer',
           url,
           priceCurrency: 'AUD',
-          lowPrice: Math.min(...p.variants.map((v) => v.price)).toFixed(2),
-          highPrice: Math.max(...p.variants.map((v) => v.price)).toFixed(2),
-          offerCount: p.variants.length,
+          price: currentPrice(p).toFixed(2),
+          itemCondition: 'https://schema.org/NewCondition',
           availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          shippingDetails: shippingDetails(currentPrice(p), orderIn),
+          hasMerchantReturnPolicy: returnPolicy,
           seller: { '@id': `${SITE_URL}/#business` },
-        }
-      : {
-      '@type': 'Offer',
-      url,
-      priceCurrency: 'AUD',
-      price: currentPrice(p).toFixed(2),
-      itemCondition: 'https://schema.org/NewCondition',
-      availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      seller: { '@id': `${SITE_URL}/#business` },
-    },
+        },
   };
 
   const breadcrumbSchema = {

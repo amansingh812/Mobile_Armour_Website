@@ -132,7 +132,7 @@ export default function ProductView({
           <div className="ma-panel ma-panel--line" style={{ padding: 22, gap: 8 }}>
             <h2 style={{ fontSize: 18 }}>Questions</h2>
             {faqs.map((f) => (
-              <details key={f.q} className="ma-product__faq">
+              <details key={f.q} className="ma-product__faq" open>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>
