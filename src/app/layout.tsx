@@ -111,7 +111,9 @@ export default function RootLayout({
   // NEXT_PUBLIC_GOOGLE_TAG_ID can be a GA4 measurement ID (G-...) or a GTM
   // container ID (GTM-...). Previously a G- ID was loaded through the GTM
   // container snippet, which sends no page views, so GA4 recorded nothing.
-  const TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "";
+  // Falls back to the site's GA4 ID (public: it appears in every page's HTML), so
+  // tracking survives a hosting move that forgets the env var (AWS, Nov 2026).
+  const TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "G-MLSCY2PDGX";
   const isGtm = TAG_ID.startsWith("GTM-");
   const isGa4 = TAG_ID.startsWith("G-");
   return (
