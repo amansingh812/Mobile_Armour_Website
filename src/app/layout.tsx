@@ -113,7 +113,9 @@ export default function RootLayout({
   // container snippet, which sends no page views, so GA4 recorded nothing.
   // Falls back to the site's GA4 ID (public: it appears in every page's HTML), so
   // tracking survives a hosting move that forgets the env var (AWS, Nov 2026).
-  const TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "G-MLSCY2PDGX";
+  // Only a real G-/GTM- ID counts: the AWS env once held a "[SEN..." placeholder.
+  const envTag = (process.env.NEXT_PUBLIC_GOOGLE_TAG_ID || "").trim();
+  const TAG_ID = /^(G|GTM)-[A-Z0-9]+$/.test(envTag) ? envTag : "G-MLSCY2PDGX";
   const isGtm = TAG_ID.startsWith("GTM-");
   const isGa4 = TAG_ID.startsWith("G-");
   return (
