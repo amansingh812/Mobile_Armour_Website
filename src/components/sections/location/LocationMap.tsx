@@ -15,7 +15,7 @@ function LocationMap() {
       icon: "fa-solid fa-phone",
       title: "Call Us",
       info: "0405 326 205",
-      subInfo: "Mon–Sat 9am–5pm, Sun 10am–5pm",
+      subInfo: "Mon–Sat 9am–5:30pm, Sun 10am–5:30pm",
       link: "tel:+61405326205",
     },
     {

@@ -274,7 +274,7 @@ export async function sendOrderStatusEmail(order: IOrder): Promise<boolean> {
     ? `Tracking number: ${order.trackingNumber} (track at auspost.com.au/mypost/track)`
     : "";
   const body = ready
-    ? `Pick it up from ${fullAddress}. Open 9am–5pm Monday to Saturday, 10am–5pm Sunday. Bring your order number ${order.orderNumber}.`
+    ? `Pick it up from ${fullAddress}. Open 9am–5:30pm Monday to Saturday, 10am–5:30pm Sunday. Bring your order number ${order.orderNumber}.`
     : `We've sent it by ${STORE.delivery.carrier}. ${tracking}`;
   const html = `
   <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden">

@@ -299,7 +299,7 @@ const legacyPosts: BlogPost[] = [
       <ul>
         <li>📞 <strong>Call:</strong> <a href="tel:0405326205">0405-326-205</a></li>
         <li>📍 <strong>Visit:</strong> Kiosk 4, Warringal Shopping Centre, 56 Burgundy Street, Heidelberg VIC 3084</li>
-        <li>🕐 <strong>Hours:</strong> Mon–Sat 9 am – 5 pm, Sun 10 am – 5 pm</li>
+        <li>🕐 <strong>Hours:</strong> Mon–Sat 9 am – 5:30 pm, Sun 10 am – 5:30 pm</li>
         <li>💻 <strong>Book Online:</strong> <a href="/contact">Schedule Your Repair</a></li>
       </ul>
 
@@ -644,7 +644,7 @@ const legacyPosts: BlogPost[] = [
       <ul>
         <li>📞 <strong>Call now:</strong> <a href="tel:0405326205">0405-326-205</a></li>
         <li>📍 <strong>Visit us:</strong> Kiosk 4, Warringal Shopping Centre, Heidelberg VIC 3084</li>
-        <li>🕐 <strong>Walk-ins welcome:</strong> Mon–Sat 9 am – 5 pm, Sun 10 am – 5 pm</li>
+        <li>🕐 <strong>Walk-ins welcome:</strong> Mon–Sat 9 am – 5:30 pm, Sun 10 am – 5:30 pm</li>
         <li>💻 <strong>Book online:</strong> <a href="/contact">Schedule Battery Replacement</a></li>
       </ul>
 
@@ -1029,7 +1029,7 @@ const legacyPosts: BlogPost[] = [
       <ul>
         <li>📞 <strong>Emergency hotline:</strong> <a href="tel:0405326205">0405-326-205</a> (call now, we'll advise immediately!)</li>
         <li>📍 <strong>Rush to us:</strong> Kiosk 4, Warringal Shopping Centre, 56 Burgundy Street, Heidelberg VIC 3084</li>
-        <li>🕐 <strong>Open 7 days:</strong> Mon–Sat 9 am – 5 pm, Sun 10 am – 5 pm</li>
+        <li>🕐 <strong>Open 7 days:</strong> Mon–Sat 9 am – 5:30 pm, Sun 10 am – 5:30 pm</li>
         <li>💻 <strong>For non-emergencies:</strong> <a href="/contact">Book Repair Online</a></li>
       </ul>
 
@@ -1464,7 +1464,7 @@ const legacyPosts: BlogPost[] = [
       <ul>
         <li>📞 <strong>Call:</strong> <a href="tel:0405326205">0405-326-205</a></li>
         <li>📍 <strong>Location:</strong> Kiosk 4, Warringal Shopping Centre, 56 Burgundy Street, Heidelberg VIC 3084</li>
-        <li>🕐 <strong>Hours:</strong> Mon–Sat 9 am – 5 pm, Sun 10 am – 5 pm</li>
+        <li>🕐 <strong>Hours:</strong> Mon–Sat 9 am – 5:30 pm, Sun 10 am – 5:30 pm</li>
         <li>💻 <strong>Book maintenance service:</strong> <a href="/contact">Schedule Appointment</a></li>
       </ul>
 
@@ -1866,7 +1866,7 @@ const legacyPosts: BlogPost[] = [
       <ul>
         <li>📞 <strong>Call:</strong> <a href="tel:0405326205">0405-326-205</a></li>
         <li>📍 <strong>Visit:</strong> Kiosk 4, Warringal Shopping Centre, 56 Burgundy Street, Heidelberg VIC 3084</li>
-        <li>🕐 <strong>Hours:</strong> Mon–Sat 9 am – 5 pm, Sun 10 am – 5 pm</li>
+        <li>🕐 <strong>Hours:</strong> Mon–Sat 9 am – 5:30 pm, Sun 10 am – 5:30 pm</li>
         <li>💻 <strong>Book online:</strong> <a href="/contact">Schedule iPhone Repair</a></li>
       </ul>
 
@@ -2247,7 +2247,7 @@ const legacyPosts: BlogPost[] = [
       <ul>
         <li>📞 <strong>Call for instant quote:</strong> <a href="tel:0405326205">0405-326-205</a></li>
         <li>📍 <strong>Visit us:</strong> Kiosk 4, Warringal Shopping Centre, 56 Burgundy Street, Heidelberg VIC 3084</li>
-        <li>🕐 <strong>Hours:</strong> Mon–Sat 9 am – 5 pm, Sun 10 am – 5 pm</li>
+        <li>🕐 <strong>Hours:</strong> Mon–Sat 9 am – 5:30 pm, Sun 10 am – 5:30 pm</li>
         <li>💻 <strong>Book online:</strong> <a href="/contact">Schedule Samsung Repair</a></li>
       </ul>
 
