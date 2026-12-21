@@ -1,3 +1,5 @@
+// Memory: stop libvips caching decoded images in RAM; resize one image at a time.
+try { const sharp = require("sharp"); sharp.cache(false); sharp.concurrency(1); } catch {}
 const { createServer } = require('http')
 const { parse } = require('url')
 const next = require('next')

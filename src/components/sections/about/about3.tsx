@@ -68,7 +68,7 @@ function About3({
           <div className="col-xl-6 col-lg-6 text-lg-end order-1 order-lg-2 ">
             <div className="about-bg-wrapper">
               <Image
-                src="https://res.cloudinary.com/drygcfes5/image/upload/v1759825506/IMG_2399_yzox8d.jpg"
+                src="https://www.mobilearmour.com.au/media/IMG_2399_yzox8d.jpg"
                 width={450}
                 height={543}
                 alt="Smartphone repair service"

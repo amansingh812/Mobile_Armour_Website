@@ -11,8 +11,9 @@ const nextConfig = {
   // No need to set it explicitly
 
   images: {
-    // Cloudinary resizes product photos (f_auto/q_auto/w_), not Vercel's
-    // image optimiser, which has a monthly limit. See src/lib/image-loader.ts.
+    // Custom loader: photos are served as stored (S3 via nginx), never resized
+    // inside the app. Next's built-in optimiser ran the 2 GB AWS server out of
+    // memory (Dec 2026): keep it off. See src/lib/image-loader.ts.
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
 

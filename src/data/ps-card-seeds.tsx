@@ -52,42 +52,42 @@ export const PsCardData: IPsCardData[] = [
 ];
 export const PSliderCardData: IPsCardData[] = [
   {
-    url: 'https://res.cloudinary.com/drygcfes5/image/upload/v1757779540/iphone17Case_idepnk.jpg',
+    url: 'https://www.mobilearmour.com.au/media/iphone17Case_idepnk.jpg',
     alt: "img",
     title: "Iphone 17",
     subTitle: "Raptic Shield MagSafe",
     href: "/products",
   },
   {
-    url: 'https://res.cloudinary.com/drygcfes5/image/upload/v1757779525/iphone17Air_zht8v0.jpg',
+    url: 'https://www.mobilearmour.com.au/media/iphone17Air_zht8v0.jpg',
     alt: "img",
     title: "Iphone 17 Air",
     subTitle: "Grip, Style, Protect",
     href: "/products",
   },
   {
-    url: 'https://res.cloudinary.com/drygcfes5/image/upload/v1757779570/promax17_ivwrsr.jpg',
+    url: 'https://www.mobilearmour.com.au/media/promax17_ivwrsr.jpg',
     alt: "img",
     title: "Iphone 17 Pro",
     subTitle: "Raptic Military 600D",
     href: "/products",
   },
   {
-    url: "https://res.cloudinary.com/drygcfes5/image/upload/v1757779584/ProCase_bwiupn.jpg",
+    url: "https://www.mobilearmour.com.au/media/ProCase_bwiupn.jpg",
     alt: "img",
     title: "Iphone 17 Pro Max",
     subTitle: "Raptic Military 600D",
     href: "/products",
   },
   {
-    url: "https://res.cloudinary.com/drygcfes5/image/upload/v1757780574/CocoSparkleRingStandiPhone16_jhaccv.jpg",
+    url: "https://www.mobilearmour.com.au/media/CocoSparkleRingStandiPhone16_jhaccv.jpg",
     alt: "img",
     title: "Iphone 16",
     subTitle: "Coco Sparkle Ring Stand",
     href: "/products",
   },
   {
-    url: "https://res.cloudinary.com/drygcfes5/image/upload/v1757780574/CocoSparkleRingStandiPhone16_jhaccv.jpg",
+    url: "https://www.mobilearmour.com.au/media/CocoSparkleRingStandiPhone16_jhaccv.jpg",
     alt: "img",
     title: "Iphone 16 Pro",
     subTitle: "Wireless Charging Compatible",

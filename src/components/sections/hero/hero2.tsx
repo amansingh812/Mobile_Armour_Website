@@ -12,7 +12,7 @@ function Hero2() {
     setIsClient(true);
   }, []);   
 
-  const imageUrl = "https://res.cloudinary.com/drygcfes5/image/upload/v1761373429/sayan-majhi-URx9u4LIHHE-unsplash_an7bsb.jpg"; 
+  const imageUrl = "https://www.mobilearmour.com.au/media/sayan-majhi-URx9u4LIHHE-unsplash_an7bsb.jpg"; 
  
   return (
     <div className="hero2-wrapper">
